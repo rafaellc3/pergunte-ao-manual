@@ -1,0 +1,38 @@
+[project]
+name = "pergunte-ao-manual"
+version = "0.1.0"
+description = "Responde perguntas sobre um documento longo com cache de prompt e cascata de modelos (barato primeiro, caro só quando precisa), e mede quanto isso economiza."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Rafael Carvalho" }]
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.16,<3"]
+keywords = ["llm", "prompt-caching", "model-routing", "cascade", "claude", "evals"]
+
+[project.urls]
+Repository = "https://github.com/rafaellc3/pergunte-ao-manual"
+
+[project.scripts]
+manual = "manual.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/manual"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
